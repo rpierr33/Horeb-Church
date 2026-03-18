@@ -253,18 +253,21 @@ export default async function HomePage(): Promise<React.ReactElement> {
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
               {[
-                { bg: 'from-[#8B1A1A] to-[#5a1010]', label: 'Worship' },
-                { bg: 'from-[#1a0a0e] to-[#3d1520]', label: 'Fellowship' },
-                { bg: 'from-[#4a1019] to-[#8B1A1A]', label: 'Community' },
-                { bg: 'from-[#2d1018] to-[#1a0a0e]', label: 'Service' },
-                { bg: 'from-[#8B1A1A] to-[#1a0a0e]', label: 'Prayer' },
-                { bg: 'from-[#1a0a0e] to-[#8B1A1A]', label: 'Praise' },
+                { src: 'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&h=600&fit=crop', alt: 'Worship service' },
+                { src: 'https://images.unsplash.com/photo-1519491050282-cf00c82424bf?w=600&h=600&fit=crop', alt: 'Church fellowship' },
+                { src: 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=600&h=600&fit=crop', alt: 'Bible study' },
+                { src: 'https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=600&h=600&fit=crop', alt: 'Community gathering' },
+                { src: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&h=600&fit=crop', alt: 'Prayer and worship' },
+                { src: 'https://images.unsplash.com/photo-1445445290350-18a3b86e0b5a?w=600&h=600&fit=crop', alt: 'Church community' },
               ].map((item) => (
-                <div key={item.label} className={`aspect-square bg-gradient-to-br ${item.bg} flex items-center justify-center group cursor-pointer overflow-hidden relative`}>
-                  <div className="text-center">
-                    <Image src="/images/hsdc-logo.png" alt="HSDC" width={50} height={50} className="mx-auto mb-3 opacity-20" />
-                    <p className="text-white/30 text-xs tracking-[0.2em] uppercase font-medium group-hover:text-white/60 transition-colors">{item.label}</p>
-                  </div>
+                <div key={item.alt} className="aspect-square overflow-hidden relative group cursor-pointer">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
                 </div>
               ))}
             </div>
