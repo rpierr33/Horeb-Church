@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#F0D060"/>
+      <stop offset="100%" stop-color="#C9A84C"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="60%" stop-color="#F0D060"/>
+      <stop offset="100%" stop-color="#FFEAA0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer ring -->
+  <circle cx="60" cy="60" r="57" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+  <!-- Ornate border dots -->
+  <g fill="#D4AF37" opacity="0.7">
+    <circle cx="60" cy="4.5" r="1.2"/>
+    <circle cx="60" cy="115.5" r="1.2"/>
+    <circle cx="4.5" cy="60" r="1.2"/>
+    <circle cx="115.5" cy="60" r="1.2"/>
+    <circle cx="18.5" cy="18.5" r="1"/>
+    <circle cx="101.5" cy="18.5" r="1"/>
+    <circle cx="18.5" cy="101.5" r="1"/>
+    <circle cx="101.5" cy="101.5" r="1"/>
+    <circle cx="10" cy="38" r="0.9"/>
+    <circle cx="110" cy="38" r="0.9"/>
+    <circle cx="10" cy="82" r="0.9"/>
+    <circle cx="110" cy="82" r="0.9"/>
+    <circle cx="38" cy="10" r="0.9"/>
+    <circle cx="82" cy="10" r="0.9"/>
+    <circle cx="38" cy="110" r="0.9"/>
+    <circle cx="82" cy="110" r="0.9"/>
+  </g>
+
+  <!-- Inner ring -->
+  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+
+  <!-- Maroon background fill -->
+  <circle cx="60" cy="60" r="48" fill="#7B1F2E"/>
+
+  <!-- Decorative inner thin ring -->
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- Flame / dove symbol above text -->
+  <g transform="translate(60, 34)">
+    <!-- Central flame body -->
+    <path d="M0,-16 C3,-12 6,-6 6,-2 C6,3 3,6 0,6 C-3,6 -6,3 -6,-2 C-6,-6 -3,-12 0,-16Z" fill="url(#flameGrad)" opacity="0.95"/>
+    <!-- Inner flame highlight -->
+    <path d="M0,-10 C1.5,-7 3,-3 3,0 C3,2 1.5,3.5 0,3.5 C-1.5,3.5 -3,2 -3,0 C-3,-3 -1.5,-7 0,-10Z" fill="#FFEAA0" opacity="0.6"/>
+    <!-- Left wing/dove hint -->
+    <path d="M-2,0 C-5,-2 -9,-3 -10,-1 C-9,1 -6,2 -3,2Z" fill="url(#flameGrad)" opacity="0.7"/>
+    <!-- Right wing/dove hint -->
+    <path d="M2,0 C5,-2 9,-3 10,-1 C9,1 6,2 3,2Z" fill="url(#flameGrad)" opacity="0.7"/>
+  </g>
+
+  <!-- Small cross integrated into flame base -->
+  <g transform="translate(60, 42)" stroke="#D4AF37" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="-2" x2="0" y2="3"/>
+    <line x1="-2" y1="0" x2="2" y2="0"/>
+  </g>
+
+  <!-- HSDC text -->
+  <text x="60" y="68" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="18" font-weight="bold" letter-spacing="3" fill="url(#goldGrad)">HSDC</text>
+
+  <!-- Subtle underline decoration -->
+  <line x1="36" y1="73" x2="84" y2="73" stroke="#D4AF37" stroke-width="0.6" opacity="0.5"/>
+
+  <!-- Small tagline area -->
+  <text x="60" y="82" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="4.5" letter-spacing="1.5" fill="#D4AF37" opacity="0.75">SEVENTH-DAY CHURCH</text>
+
+  <!-- Bottom decorative element -->
+  <g transform="translate(60, 90)" fill="#D4AF37" opacity="0.5">
+    <circle cx="-6" cy="0" r="0.8"/>
+    <circle cx="0" cy="0" r="1"/>
+    <circle cx="6" cy="0" r="0.8"/>
+  </g>
+</svg>

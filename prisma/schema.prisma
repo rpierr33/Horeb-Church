@@ -1,0 +1,88 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         String       @default("admin")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  events       Event[]
+  mediaAssets  MediaAsset[]
+}
+
+model Event {
+  id               String       @id @default(cuid())
+  title            String
+  slug             String       @unique
+  description      String
+  shortDescription String
+  eventDate        DateTime
+  location         String?
+  coverImageUrl    String?
+  featured         Boolean      @default(false)
+  published        Boolean      @default(false)
+  createdBy        AdminUser    @relation(fields: [createdById], references: [id])
+  createdById      String
+  mediaAssets      MediaAsset[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([featured])
+  @@index([published])
+}
+
+model MediaAsset {
+  id              String    @id @default(cuid())
+  event           Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  eventId         String?
+  type            String
+  title           String?
+  caption         String?
+  url             String
+  thumbnailUrl    String?
+  storageProvider String    @default("cloudinary")
+  providerAssetId String    @unique
+  mimeType        String?
+  fileSize        Int?
+  featured        Boolean   @default(false)
+  uploadedBy      AdminUser @relation(fields: [uploadedById], references: [id])
+  uploadedById    String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([eventId])
+}
+
+model Donation {
+  id                      String   @id @default(cuid())
+  donorName               String?
+  donorEmail              String?
+  amount                  Int
+  currency                String   @default("usd")
+  paymentStatus           String
+  paymentProvider         String   @default("stripe")
+  providerPaymentIntentId String?  @unique
+  message                 String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}
