@@ -37,34 +37,49 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }: 
   const current = images[currentIndex]
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center" onClick={onClose}>
-      <div className="relative max-w-5xl w-full mx-4" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center lightbox-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+    >
+      <div className="relative max-w-5xl w-full mx-4 lightbox-content" onClick={(e) => e.stopPropagation()}>
+        {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute -top-10 right-0 text-white/80 hover:text-white text-2xl font-bold z-10"
+          className="absolute -top-12 right-0 w-10 h-10 flex items-center justify-center text-white/60 hover:text-white transition-colors z-10"
           aria-label="Close lightbox"
         >
-          &times;
+          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
 
+        {/* Image */}
         <img
           src={current.url}
           alt={current.title}
-          className="max-h-[80vh] w-auto mx-auto rounded-lg"
+          className="max-h-[80vh] w-auto mx-auto"
         />
 
-        {current.title && (
-          <p className="text-white/80 text-center mt-3 text-sm">{current.title}</p>
-        )}
+        {/* Info bar */}
+        <div className="flex items-center justify-between mt-4 px-2">
+          <div>
+            {current.title && (
+              <p className="text-white/80 text-sm font-medium">{current.title}</p>
+            )}
+          </div>
+          <p className="text-white/40 text-xs font-[family-name:var(--font-inter)] tracking-wider">
+            {currentIndex + 1} / {images.length}
+          </p>
+        </div>
 
-        <p className="text-white/50 text-center text-xs mt-1">
-          {currentIndex + 1} / {images.length}
-        </p>
-
+        {/* Navigation */}
         {currentIndex > 0 && (
           <button
             onClick={() => onNavigate(currentIndex - 1)}
-            className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/40 hover:bg-black/60 text-white/70 hover:text-white transition-all border border-white/10 hover:border-white/20"
             aria-label="Previous image"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
@@ -74,7 +89,7 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }: 
         {currentIndex < images.length - 1 && (
           <button
             onClick={() => onNavigate(currentIndex + 1)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center bg-black/40 hover:bg-black/60 text-white/70 hover:text-white transition-all border border-white/10 hover:border-white/20"
             aria-label="Next image"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>

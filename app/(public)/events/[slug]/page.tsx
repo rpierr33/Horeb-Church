@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
   const event = await getEventBySlug(slug)
   if (!event || !event.published) return { title: 'Event Not Found' }
   return {
-    title: `${event.title} | Horeb Seventh-Day Church`,
+    title: event.title,
     description: event.shortDescription,
   }
 }
@@ -54,19 +54,23 @@ export default async function EventDetailPage({ params }: EventPageProps): Promi
           </>
         )}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(139,26,26,0.3)_0%,_transparent_60%)]" />
+
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Breadcrumb */}
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-colors text-xs tracking-[0.2em] uppercase mb-8"
+            className="group inline-flex items-center gap-2 text-[#D4AF37]/60 hover:text-[#D4AF37] transition-colors text-xs tracking-[0.2em] uppercase mb-8 font-[family-name:var(--font-inter)]"
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+            <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
             Back to Events
           </Link>
-          <p className="text-[#D4AF37] text-[11px] tracking-[0.25em] uppercase font-medium mb-4">{formattedDate}</p>
-          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4">{event.title}</h1>
+
+          <p className="text-[#D4AF37] text-[11px] tracking-[0.25em] uppercase font-medium mb-4 font-[family-name:var(--font-inter)] animate-fade-in-up">{formattedDate}</p>
+          <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4 animate-fade-in-up-delay-1">{event.title}</h1>
+
           {event.location && (
-            <p className="text-white/40 text-sm flex items-center justify-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <p className="text-white/40 text-sm flex items-center justify-center gap-2 animate-fade-in-up-delay-2 font-[family-name:var(--font-inter)]">
+              <svg className="w-4 h-4 text-[#D4AF37]/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               {event.location}
             </p>
           )}
@@ -74,7 +78,9 @@ export default async function EventDetailPage({ params }: EventPageProps): Promi
       </section>
 
       {/* Content */}
-      <section className="bg-[#faf8f5] py-24 sm:py-32">
+      <section className="bg-[#faf8f5] py-24 sm:py-32 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-[#D4AF37]/10" />
+
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-[#4a3f3b] text-lg leading-[1.9] whitespace-pre-line">{event.description}</div>
         </div>
@@ -84,10 +90,8 @@ export default async function EventDetailPage({ params }: EventPageProps): Promi
       {images.length > 0 && (
         <section className="bg-white py-24 sm:py-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-center gap-4 mb-12">
-              <div className="h-px w-12 bg-[#D4AF37]/40" />
-              <span className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase font-medium">Photos</span>
-              <div className="h-px w-12 bg-[#D4AF37]/40" />
+            <div className="section-label mb-12">
+              <span>Photos</span>
             </div>
             <MediaGrid assets={images} />
           </div>
@@ -98,10 +102,8 @@ export default async function EventDetailPage({ params }: EventPageProps): Promi
       {videos.length > 0 && (
         <section className="bg-[#1a0a0e] py-24 sm:py-32">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-center gap-4 mb-12">
-              <div className="h-px w-12 bg-[#D4AF37]/40" />
-              <span className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase font-medium">Videos</span>
-              <div className="h-px w-12 bg-[#D4AF37]/40" />
+            <div className="section-label mb-12">
+              <span>Videos</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {videos.map((video) => (
