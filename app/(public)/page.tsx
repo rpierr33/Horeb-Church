@@ -7,6 +7,7 @@ import { getPublishedEvents } from '@/services/event.service'
 import { getFeaturedMedia } from '@/services/media.service'
 import EventCard from '@/components/public/EventCard'
 import ScrollReveal from '@/components/public/ScrollReveal'
+import { getLatestVideos } from '@/lib/youtube'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -20,11 +21,13 @@ export default async function HomePage(): Promise<React.ReactElement> {
   let content: Record<string, string> = {}
   let featuredEvents: Awaited<ReturnType<typeof getPublishedEvents>> = []
   let featuredMedia: Awaited<ReturnType<typeof getFeaturedMedia>> = []
+  let latestVideos: Awaited<ReturnType<typeof getLatestVideos>> = []
 
   try {
     content = await getMultipleContent(['hero_title', 'hero_subtitle', 'welcome_message', 'service_times'])
     featuredEvents = await getPublishedEvents({ featured: true, limit: 3 })
     featuredMedia = await getFeaturedMedia(6)
+    latestVideos = await getLatestVideos(5)
   } catch {
     // Graceful fallback
   }
@@ -243,31 +246,30 @@ export default async function HomePage(): Promise<React.ReactElement> {
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12 text-center">Latest Services</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              { id: '6Yo20EUKXqA', title: 'Worship Service | 03/14/2026' },
-              { id: 'dlMjdCw2tBQ', title: 'Worship Service | 03/07/2026' },
-              { id: 'K96j3bg8w6g', title: 'Worship Service | 02/28/2026' },
-              { id: 'uWutj424hPc', title: 'Worship Service | 01/24/2026' },
-            ].map((video, i) => (
-              <div key={video.id} className={`reveal reveal-delay-${i + 1} group`}>
-                <div className="aspect-video bg-black overflow-hidden rounded-sm border border-white/[0.06]">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${video.id}?rel=0`}
-                    title={video.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                    loading="lazy"
-                  />
+          {latestVideos.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {latestVideos.map((video, i) => (
+                <div key={video.id} className={`reveal reveal-delay-${Math.min(i + 1, 4)} group`}>
+                  <div className="aspect-video bg-black overflow-hidden rounded-sm border border-white/[0.06]">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${video.id}?rel=0`}
+                      title={video.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-center gap-3">
+                    <div className="w-1 h-6 bg-[#D4AF37]/40" />
+                    <p className="text-white/70 text-sm font-medium font-[family-name:var(--font-inter)]">{video.title}</p>
+                  </div>
                 </div>
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="w-1 h-6 bg-[#D4AF37]/40" />
-                  <p className="text-white/70 text-sm font-medium font-[family-name:var(--font-inter)]">{video.title}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-white/40 text-center text-lg font-light">Videos loading soon. Visit our YouTube channel for the latest services.</p>
+          )}
 
           <div className="text-center mt-12 reveal">
             <a
