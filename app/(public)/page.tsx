@@ -245,13 +245,15 @@ export default async function HomePage(): Promise<React.ReactElement> {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { id: 'live_stream', title: 'HSDC Worship Service | 03/14/2026' },
-              { id: 'live_stream_2', title: 'HSDC Worship Service | 03/07/2026' },
+              { id: '6Yo20EUKXqA', title: 'Worship Service | 03/14/2026' },
+              { id: 'dlMjdCw2tBQ', title: 'Worship Service | 03/07/2026' },
+              { id: 'K96j3bg8w6g', title: 'Worship Service | 02/28/2026' },
+              { id: 'uWutj424hPc', title: 'Worship Service | 01/24/2026' },
             ].map((video, i) => (
               <div key={video.id} className={`reveal reveal-delay-${i + 1} group`}>
                 <div className="aspect-video bg-black overflow-hidden rounded-sm border border-white/[0.06]">
                   <iframe
-                    src={`https://www.youtube.com/embed/${i === 0 ? 'dQw4w9WgXcQ' : 'dQw4w9WgXcQ'}?rel=0`}
+                    src={`https://www.youtube.com/embed/${video.id}?rel=0`}
                     title={video.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
