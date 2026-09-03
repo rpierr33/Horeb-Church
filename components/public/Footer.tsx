@@ -9,6 +9,7 @@ interface FooterProps {
 
 const footerLinks = [
   { href: '/', label: 'Home' },
+  { href: '/live', label: 'Live' },
   { href: '/about', label: 'About' },
   { href: '/events', label: 'Events' },
   { href: '/media', label: 'Media' },

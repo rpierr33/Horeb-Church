@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation'
 
 const navLinks = [
   { href: '/', label: 'HOME' },
+  { href: '/live', label: 'LIVE' },
   { href: '/about', label: 'ABOUT' },
   { href: '/events', label: 'EVENTS' },
   { href: '/media', label: 'MEDIA' },
